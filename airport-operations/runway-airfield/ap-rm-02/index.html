@@ -300,7 +300,7 @@
   <div class="page-header">
     <div class="page-header-left">
       <h1>Foreign Object Debris (FOD) Management</h1>
-      <p>Airport Operations › Runway &amp; Airfield Management &nbsp;·&nbsp; 10 L4 steps · 3 phases · 3 decision gates &nbsp;·&nbsp; Updated 2026-03-22 23:40</p>
+      <p>Airport Operations › Runway &amp; Airfield Management &nbsp;·&nbsp; 10 L4 steps · 3 phases · 2 decision gates &nbsp;·&nbsp; Updated 2026-03-22 23:56</p>
     </div>
     <div class="page-header-meta">
       <span class="pid-badge">AP-RM-02</span>
@@ -315,17 +315,16 @@
     <div class="card-body">
       <div class="diagram-wrap" id="diag-ap-rm-02" onclick="openLightbox(this)" title="Click to open fullscreen">
         <div class="mermaid" id="mmd-ap-rm-02">flowchart LR
+  style P1 fill:#dbeafe,stroke:#3b82f6
+  style P2 fill:#e0def4,stroke:#4b5563
+  style P3 fill:#d9d9d9,stroke:#737373
   subgraph P1[Phase 1 - Initiation]
-    style P1 fill:#dbeafe,stroke:#3b82f6
-    Init([Start]) --&gt; Step1_1[Initiate Incident Report] --&gt; Step1_2[Notify AOC Specialist] --&gt; Auth{Authorize Response Team?} --&gt;|Yes| Step1_3[Assemble Response Team]
+    NodeA([Start]) --&gt; NodeB[Initiate FOD Incident] --&gt; NodeC[Notify AOC Specialist] --&gt; NodeD[Authorize FOD Removal]
   end
   subgraph P2[Phase 2 - Execution]
-    style P2 fill:#e0f7fa,stroke:#60a5fa
-    Step1_3 --&gt; Step2_1[Locate and Identify FOD] --&gt; Step2_2[Remove FOD] --&gt; Step2_3[Dispose of FOD]
+    NodeE[Assign Ramp Controller] --&gt; NodeF[Coordinate FOD Removal Team] --&gt; NodeG[Conduct FOD Removal] --&gt; NodeH[Verify FOD Removal]
   end
-  subgraph P3[Phase 3 - Reporting]
-    style P3 fill:#fce4ec,stroke:#fbbf24
-    Step2_3 --&gt; Step3_1[Update Incident Report] --&gt; Step3_2[Notify Stakeholders] --&gt; Step3_3[Close Incident]
+  subgraph P3[Phase 3 - Reporting]\n    NodeI[Update Incident Log] --&gt; NodeJ[Notify TSA Officer] --&gt; NodeK[Close FOD Incident]
   end</div>
       </div>
       <p class="mermaid-hint">Click diagram to open fullscreen &nbsp;|&nbsp; Scroll to zoom &nbsp;|&nbsp; Drag to pan</p>
@@ -348,28 +347,28 @@
             <div class="swimlane-dot" style="background:#3b82f6"></div>
             <span class="swimlane-role-name">Airfield Operations Supervisor</span>
           </div>
-          <div class="swimlane-steps-cell"><span class="swim-step-badge">1.1: Initiate Incident Report</span> <span class="swim-step-badge">1.2: Notify AOC Specialist</span> <span class="swim-step-badge">3.1: Update Incident Report</span> <span class="swim-step-badge">3.2: Notify Stakeholders</span> <span class="swim-step-badge">3.3: Close Incident</span></div>
+          <div class="swimlane-steps-cell"><span class="swim-step-badge">1.1: Initiate FOD Incident</span> <span class="swim-step-badge">1.2: Notify AOC Specialist</span> <span class="swim-step-badge">3.1: Update Incident Log</span> <span class="swim-step-badge">3.2: Notify TSA Officer</span> <span class="swim-step-badge">3.3: Close FOD Incident</span></div>
         </div>
         <div class="swimlane-row">
           <div class="swimlane-role-cell">
             <div class="swimlane-dot" style="background:#60a5fa"></div>
             <span class="swimlane-role-name">AOC Specialist</span>
           </div>
-          <div class="swimlane-steps-cell"><span class="swim-step-badge">1.3: Authorize Response Team</span></div>
+          <div class="swimlane-steps-cell"><span class="swim-step-badge">1.3: Authorize FOD Removal</span> <span class="swim-step-badge">2.1: Assign Ramp Controller</span></div>
         </div>
         <div class="swimlane-row">
           <div class="swimlane-role-cell">
             <div class="swimlane-dot" style="background:#81e6d9"></div>
             <span class="swimlane-role-name">Ramp Controller</span>
           </div>
-          <div class="swimlane-steps-cell"><span class="swim-step-badge">2.1: Assemble Response Team</span> <span class="swim-step-badge">2.2: Locate and Identify FOD</span> <span class="swim-step-badge">2.3: Remove FOD</span></div>
+          <div class="swimlane-steps-cell"><span class="swim-step-badge">2.2: Coordinate FOD Removal Team</span> <span class="swim-step-badge">2.4: Verify FOD Removal</span></div>
         </div>
         <div class="swimlane-row">
           <div class="swimlane-role-cell">
-            <div class="swimlane-dot" style="background:#fbbf24"></div>
-            <span class="swimlane-role-name">TSA Officer</span>
+            <div class="swimlane-dot" style="background:#b4f1cd"></div>
+            <span class="swimlane-role-name">FOD Removal Team Leader</span>
           </div>
-          <div class="swimlane-steps-cell"><span class="swim-step-badge">2.4: Dispose of FOD</span></div>
+          <div class="swimlane-steps-cell"><span class="swim-step-badge">2.3: Conduct FOD Removal</span></div>
         </div>
     </div>
   </div>
@@ -385,114 +384,114 @@
 </tr></thead>
 <tbody><tr class="phase-break">
   <td class="td-step"><div style="font-size:9px;font-weight:700;color:#ff6600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px">Phase 1</div>1.1</td>
-  <td class="td-name">Initiate Incident Report</td>
+  <td class="td-name">Initiate FOD Incident</td>
   <td class="td-role">Airfield Operations Supervisor</td>
-  <td><span class="stag maximo">IBM Maximo</span></td>
+  <td><span class="stag custom">Xsight FOD detection</span></td>
   <td style="font-size:10px;color:#6b7280">FOD detection report</td>
-  <td style="font-size:10px">Incident report form</td>
+  <td style="font-size:10px">Incident log entry</td>
   <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 5 min</td>
   <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Delayed reporting can lead to safety risks.</td>
+  <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Delayed reporting of FOD incidents</td>
 </tr><tr>
   <td class="td-step">1.2</td>
   <td class="td-name">Notify AOC Specialist</td>
   <td class="td-role">Airfield Operations Supervisor</td>
   <td><span class="stag custom">Motorola Solutions AOC</span></td>
-  <td style="font-size:10px;color:#6b7280">Incident report form</td>
-  <td style="font-size:10px">Notification message</td>
+  <td style="font-size:10px;color:#6b7280">Incident log entry</td>
+  <td style="font-size:10px">Notification to AOC Specialist</td>
   <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 2 min</td>
   <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Missed notifications can delay response times.</td>
+  <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Inefficient communication channels</td>
 </tr><tr>
   <td class="td-step">1.3</td>
-  <td class="td-name">Authorize Response Team</td>
+  <td class="td-name">Authorize FOD Removal</td>
   <td class="td-role">AOC Specialist</td>
-  <td><span class="stag custom">SITA Smart Path</span></td>
-  <td style="font-size:10px;color:#6b7280">Notification message</td>
-  <td style="font-size:10px">Authorization order</td>
-  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 1 min</td>
-  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
-  <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Unauthorized response can lead to inefficiencies.</td>
-</tr><tr class="phase-break">
-  <td class="td-step"><div style="font-size:9px;font-weight:700;color:#ff6600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px">Phase 2</div>2.1</td>
-  <td class="td-name">Assemble Response Team</td>
-  <td class="td-role">Airfield Operations Supervisor</td>
-  <td><span class="stag genetec">Genetec access control</span></td>
-  <td style="font-size:10px;color:#6b7280">Authorization order</td>
-  <td style="font-size:10px">Team roster</td>
-  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 3 min</td>
-  <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Late team assembly can delay FOD removal.</td>
-</tr><tr>
-  <td class="td-step">2.2</td>
-  <td class="td-name">Locate and Identify FOD</td>
-  <td class="td-role">Ramp Controller</td>
-  <td><span class="stag aodb">Amadeus AODB</span></td>
-  <td style="font-size:10px;color:#6b7280">Team roster</td>
-  <td style="font-size:10px">FOD location report</td>
+  <td><span class="stag maximo">IBM Maximo</span></td>
+  <td style="font-size:10px;color:#6b7280">Notification to AOC Specialist</td>
+  <td style="font-size:10px">Authorization for FOD removal</td>
   <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 10 min</td>
   <td style="text-align:center"><span class="flag flag-y">Y</span></td>
   <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Misidentification can lead to incorrect disposal methods.</td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Delays in obtaining necessary approvals</td>
+</tr><tr class="phase-break">
+  <td class="td-step"><div style="font-size:9px;font-weight:700;color:#ff6600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px">Phase 2</div>2.1</td>
+  <td class="td-name">Assign Ramp Controller</td>
+  <td class="td-role">AOC Specialist</td>
+  <td><span class="stag custom">SITA Smart Path</span></td>
+  <td style="font-size:10px;color:#6b7280">Authorization for FOD removal</td>
+  <td style="font-size:10px">Ramp Controller assignment</td>
+  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 5 min</td>
+  <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Inadequate resource allocation</td>
 </tr><tr>
-  <td class="td-step">2.3</td>
-  <td class="td-name">Remove FOD</td>
+  <td class="td-step">2.2</td>
+  <td class="td-name">Coordinate FOD Removal Team</td>
   <td class="td-role">Ramp Controller</td>
-  <td><span class="stag bhs">Vanderlande BHS</span></td>
-  <td style="font-size:10px;color:#6b7280">FOD location report</td>
-  <td style="font-size:10px">Removal confirmation</td>
+  <td><span class="stag dcs">Amadeus Altéa DCS</span></td>
+  <td style="font-size:10px;color:#6b7280">Ramp Controller assignment</td>
+  <td style="font-size:10px">FOD removal team coordination</td>
   <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 15 min</td>
   <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Lack of clear communication protocols</td>
+</tr><tr>
+  <td class="td-step">2.3</td>
+  <td class="td-name">Conduct FOD Removal</td>
+  <td class="td-role">FOD Removal Team Leader</td>
+  <td><span class="stag bhs">Vanderlande BHS</span></td>
+  <td style="font-size:10px;color:#6b7280">FOD removal team coordination</td>
+  <td style="font-size:10px">FOD removed from runway</td>
+  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 30 min</td>
+  <td style="text-align:center"><span class="flag flag-n">N</span></td>
   <td style="text-align:center"><span class="flag flag-y">Y</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Inefficient removal can prolong the incident.</td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Safety hazards during FOD removal</td>
 </tr><tr>
   <td class="td-step">2.4</td>
-  <td class="td-name">Dispose of FOD</td>
-  <td class="td-role">TSA Officer</td>
-  <td><span class="stag custom">Oracle PeopleSoft</span></td>
-  <td style="font-size:10px;color:#6b7280">Removal confirmation</td>
-  <td style="font-size:10px">Disposal record</td>
-  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 5 min</td>
+  <td class="td-name">Verify FOD Removal</td>
+  <td class="td-role">Ramp Controller</td>
+  <td><span class="stag custom">Xsight FOD detection</span></td>
+  <td style="font-size:10px;color:#6b7280">FOD removed from runway</td>
+  <td style="font-size:10px">Verification report</td>
+  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 10 min</td>
   <td style="text-align:center"><span class="flag flag-y">Y</span></td>
   <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Improper disposal can cause environmental issues.</td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Inaccurate verification of FOD removal</td>
 </tr><tr class="phase-break">
   <td class="td-step"><div style="font-size:9px;font-weight:700;color:#ff6600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px">Phase 3</div>3.1</td>
-  <td class="td-name">Update Incident Report</td>
+  <td class="td-name">Update Incident Log</td>
   <td class="td-role">Airfield Operations Supervisor</td>
   <td><span class="stag maximo">IBM Maximo</span></td>
-  <td style="font-size:10px;color:#6b7280">Disposal record</td>
-  <td style="font-size:10px">Updated incident report</td>
-  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 2 min</td>
+  <td style="font-size:10px;color:#6b7280">Verification report</td>
+  <td style="font-size:10px">Updated incident log entry</td>
+  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 5 min</td>
   <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Outdated reports can lead to incomplete documentation.</td>
+  <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Delayed updates to incident logs</td>
 </tr><tr>
   <td class="td-step">3.2</td>
-  <td class="td-name">Notify Stakeholders</td>
+  <td class="td-name">Notify TSA Officer</td>
   <td class="td-role">Airfield Operations Supervisor</td>
-  <td><span class="stag rms">Amadeus F-RMS</span></td>
-  <td style="font-size:10px;color:#6b7280">Updated incident report</td>
-  <td style="font-size:10px">Notification message</td>
-  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 1 min</td>
+  <td><span class="stag genetec">Genetec access control</span></td>
+  <td style="font-size:10px;color:#6b7280">Updated incident log entry</td>
+  <td style="font-size:10px">Notification to TSA Officer</td>
+  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 5 min</td>
   <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Stakeholders may not be informed of resolution.</td>
+  <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Inefficient communication with TSA</td>
 </tr><tr>
   <td class="td-step">3.3</td>
-  <td class="td-name">Close Incident</td>
+  <td class="td-name">Close FOD Incident</td>
   <td class="td-role">Airfield Operations Supervisor</td>
   <td><span class="stag maximo">IBM Maximo</span></td>
-  <td style="font-size:10px;color:#6b7280">Notification message</td>
-  <td style="font-size:10px">Incident closure record</td>
-  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 1 min</td>
+  <td style="font-size:10px;color:#6b7280">Notification to TSA Officer</td>
+  <td style="font-size:10px">FOD incident closed</td>
+  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 5 min</td>
   <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Open incidents can lead to ongoing concerns.</td>
+  <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Incidents not being properly closed</td>
 </tr></tbody></table></div></div>
   </div>
 
@@ -507,20 +506,20 @@
         <div class="krow"><span class="kname">L2 Process Group</span><span class="kval">Runway &amp; Airfield Management</span></div>
         <div class="krow"><span class="kname">L3 Process Name</span><span class="kval">Foreign Object Debris (FOD) Management</span></div>
         <div class="krow"><span class="kname">L4 Steps</span><span class="kval">10 across 3 phases</span></div>
-        <div class="krow"><span class="kname">Decision Gates</span><span class="kval">3</span></div>
-        <div class="krow"><span class="kname">Trigger</span><span class="kval" style="text-align:left;font-family:var(--font);font-size:10px">Detection of FOD by any airport personnel or automated systems such as Xsight FOD detection or Leidos screening.</span></div>
+        <div class="krow"><span class="kname">Decision Gates</span><span class="kval">2</span></div>
+        <div class="krow"><span class="kname">Trigger</span><span class="kval" style="text-align:left;font-family:var(--font);font-size:10px">Detection of FOD by Xsight FOD detection system or manual discovery by airport personnel.</span></div>
         <div class="krow"><span class="kname">Primary Input</span><span class="kval">FOD detection report</span></div>
-        <div class="krow"><span class="kname">Primary Output</span><span class="kval">Incident closure record</span></div>
+        <div class="krow"><span class="kname">Primary Output</span><span class="kval">FOD incident closed</span></div>
       </div>
-      <div class="meta-section"><h3>Swim Lanes (Roles)</h3><div class="swim"><div class="dot" style="background:#3b82f6"></div>Airfield Operations Supervisor</div><div class="swim"><div class="dot" style="background:#8b5cf6"></div>AOC Specialist</div><div class="swim"><div class="dot" style="background:#ec4899"></div>Ramp Controller</div><div class="swim"><div class="dot" style="background:#f59e0b"></div>TSA Officer</div></div>
-      <div class="meta-section"><h3>Systems &amp; Tools</h3><span class="stag maximo">IBM Maximo</span><span class="stag custom">Motorola Solutions AOC</span><span class="stag custom">SITA Smart Path</span><span class="stag genetec">Genetec access control</span><span class="stag aodb">Amadeus AODB</span><span class="stag bhs">Vanderlande BHS</span><span class="stag custom">Oracle PeopleSoft</span><span class="stag rms">Amadeus F-RMS</span></div>
+      <div class="meta-section"><h3>Swim Lanes (Roles)</h3><div class="swim"><div class="dot" style="background:#3b82f6"></div>Airfield Operations Supervisor</div><div class="swim"><div class="dot" style="background:#8b5cf6"></div>AOC Specialist</div><div class="swim"><div class="dot" style="background:#ec4899"></div>Ramp Controller</div><div class="swim"><div class="dot" style="background:#f59e0b"></div>FOD Removal Team Leader</div></div>
+      <div class="meta-section"><h3>Systems &amp; Tools</h3><span class="stag custom">Xsight FOD detection</span><span class="stag custom">Motorola Solutions AOC</span><span class="stag maximo">IBM Maximo</span><span class="stag custom">SITA Smart Path</span><span class="stag dcs">Amadeus Altéa DCS</span><span class="stag bhs">Vanderlande BHS</span><span class="stag genetec">Genetec access control</span></div>
     </div>
     <div>
-      <div class="meta-section"><h3>Key Performance Indicators</h3><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 5 min for initiating incident report</span></div><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 2 min for notifying AOC Specialist</span></div><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 10 min for locating and identifying FOD</span></div><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 15 min for removing FOD</span></div></div>
-      <div class="meta-section"><h3>DFW-Specific Risks &amp; Pain Points</h3><div class="risk-card"><strong>Risk:</strong> Delayed reporting causing safety risks</div><div class="risk-card"><strong>Risk:</strong> Missed notifications delaying response times</div><div class="risk-card"><strong>Risk:</strong> Misidentification leading to incorrect disposal methods</div><div class="risk-card"><strong>Risk:</strong> Improper disposal causing environmental issues</div><div class="risk-card"><strong>Risk:</strong> Outdated reports leading to incomplete documentation</div></div>
+      <div class="meta-section"><h3>Key Performance Indicators</h3><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 5 min for incident initiation and notification</span></div><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 10 min for authorization and ramp controller assignment</span></div><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 30 min for FOD removal</span></div><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 10 min for verification and log update</span></div></div>
+      <div class="meta-section"><h3>DFW-Specific Risks &amp; Pain Points</h3><div class="risk-card"><strong>Risk:</strong> Inadequate detection of FOD by Xsight system</div><div class="risk-card"><strong>Risk:</strong> Delays in obtaining necessary approvals from AOC Specialist</div><div class="risk-card"><strong>Risk:</strong> Safety hazards during FOD removal operations</div><div class="risk-card"><strong>Risk:</strong> Inaccurate verification of FOD removal</div><div class="risk-card"><strong>Risk:</strong> Incidents not being properly closed and logged</div></div>
       <div class="meta-section"><h3>Process Description</h3>
-        <p style="font-size:12px;color:#374151;line-height:1.7">Foreign Object Debris (FOD) Management at DFW International Airport involves identifying, reporting, and mitigating debris that could pose a risk to aircraft safety. This process ensures the airfield remains free of hazardous materials.</p>
-        <p style="font-size:11px;color:#6b7280;margin-top:8px"><strong>Outcome:</strong> Successful completion results in the removal and proper disposal of FOD, ensuring the airfield is safe for aircraft operations.</p>
+        <p style="font-size:12px;color:#374151;line-height:1.7">Foreign Object Debris (FOD) Management at DFW International Airport involves the identification, removal, and prevention of foreign objects that could pose a threat to aircraft safety on runways and airfields.</p>
+        <p style="font-size:11px;color:#6b7280;margin-top:8px"><strong>Outcome:</strong> Successful clearance of identified FOD from the runway and implementation of measures to prevent recurrence.</p>
       </div>
     </div>
   </div></div></div>
