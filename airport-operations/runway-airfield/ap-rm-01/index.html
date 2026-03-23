@@ -6,7 +6,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../assets/css/wiki.css">
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <style>
     /* Swimlane table styles */
     .swimlane-table { width:100%; }
@@ -300,7 +299,7 @@
   <div class="page-header">
     <div class="page-header-left">
       <h1>Runway Inspection &amp; Condition Reporting</h1>
-      <p>Airport Operations › Runway &amp; Airfield Management &nbsp;·&nbsp; 9 L4 steps · 3 phases · 0 decision gates &nbsp;·&nbsp; Updated 2026-03-22 23:52</p>
+      <p>Airport Operations › Runway &amp; Airfield Management &nbsp;·&nbsp; 9 L4 steps · 3 phases · 1 decision gates &nbsp;·&nbsp; Updated 2026-03-23 00:12</p>
     </div>
     <div class="page-header-meta">
       <span class="pid-badge">AP-RM-01</span>
@@ -313,23 +312,16 @@
   <div class="card" id="diagram">
     <div class="card-header"><span class="icon">📊</span><h2>Process Flow Diagram (BPMN)</h2></div>
     <div class="card-body">
-      <div class="diagram-wrap" id="diag-ap-rm-01" onclick="openLightbox(this)" title="Click to open fullscreen">
-        <div class="mermaid" id="mmd-ap-rm-01">flowchart LR
-  subgraph P1[Phase 1 - Initiation]
-    style P1 fill:#dbeafe,stroke:#3b82f6
-    Init([Start]) --&gt; Plan[Brief Team] --&gt; Auth{Authorised?}
-    Auth --&gt;|Yes| NodeA([Initiate Runway Inspection])
-    Auth --&gt;|No| NodeB[Cancel]
-  end
-  subgraph P2[Phase 2 - Execution]
-    style P2 fill:#e0f7fa,stroke:#1a73e8
-    NodeA --&gt; NodeC[Conduct Visual Inspection] --&gt; NodeD[Conduct Instrumental Inspection]
-    NodeD --&gt; NodeE[Review Inspection Data] --&gt; NodeF[Identify Deficiencies]
-  end
-  subgraph P3[Phase 3 - Reporting]
-    style P3 fill:#fce4ec,stroke:#d50000
-    NodeF --&gt; NodeG[Report Deficiencies] --&gt; NodeH[Notify Maintenance Team] --&gt; NodeI[Close Inspection Report]
-  end</div>
+      <div class="diagram-wrap" id="diag-ap-rm-01">
+        <img src="../../../assets/img/ap-rm-01.png"
+             alt="AP-RM-01 BPMN diagram"
+             style="max-width:100%;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.08);cursor:zoom-in"
+             onload="this.style.display='block';document.getElementById('diag-placeholder-ap-rm-01').style.display='none'"
+             onerror="this.style.display='none';document.getElementById('diag-placeholder-ap-rm-01').style.display='flex'">
+        <div id="diag-placeholder-ap-rm-01" class="diagram-placeholder" style="display:none">
+          <span class="ico">🗂</span>
+          <span>Diagram image not yet generated.</span>
+        </div>
       </div>
       <p class="mermaid-hint">Click diagram to open fullscreen &nbsp;|&nbsp; Scroll to zoom &nbsp;|&nbsp; Drag to pan</p>
     </div>
@@ -351,14 +343,14 @@
             <div class="swimlane-dot" style="background:#3b82f6"></div>
             <span class="swimlane-role-name">Airfield Operations Supervisor</span>
           </div>
-          <div class="swimlane-steps-cell"><span class="swim-step-badge">1.1: Initiate Runway Inspection</span> <span class="swim-step-badge">1.2: Brief Team</span> <span class="swim-step-badge">2.3: Review Inspection Data</span> <span class="swim-step-badge">2.4: Identify Deficiencies</span> <span class="swim-step-badge">3.1: Report Deficiencies</span> <span class="swim-step-badge">3.2: Notify Maintenance Team</span> <span class="swim-step-badge">3.3: Close Inspection Report</span></div>
+          <div class="swimlane-steps-cell"><span class="swim-step-badge">1.1: Initiate Inspection Plan</span> <span class="swim-step-badge">1.2: Assign Inspectors</span> <span class="swim-step-badge">2.3: Review and Approve Report</span> <span class="swim-step-badge">3.1: Update Runway Status</span> <span class="swim-step-badge">3.2: Notify Stakeholders</span> <span class="swim-step-badge">3.3: Log and Archive Report</span> <span class="swim-step-badge">3.4: Close Inspection Process</span></div>
         </div>
         <div class="swimlane-row">
           <div class="swimlane-role-cell">
-            <div class="swimlane-dot" style="background:#60a5fa"></div>
+            <div class="swimlane-dot" style="background:#ef4444"></div>
             <span class="swimlane-role-name">Runway Inspector</span>
           </div>
-          <div class="swimlane-steps-cell"><span class="swim-step-badge">2.1: Conduct Visual Inspection</span> <span class="swim-step-badge">2.2: Conduct Instrumental Inspection</span></div>
+          <div class="swimlane-steps-cell"><span class="swim-step-badge">2.1: Conduct Runway Inspection</span> <span class="swim-step-badge">2.2: Document Inspection Findings</span></div>
         </div>
     </div>
   </div>
@@ -374,103 +366,103 @@
 </tr></thead>
 <tbody><tr class="phase-break">
   <td class="td-step"><div style="font-size:9px;font-weight:700;color:#ff6600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px">Phase 1</div>1.1</td>
-  <td class="td-name">Initiate Runway Inspection</td>
+  <td class="td-name">Initiate Inspection Plan</td>
   <td class="td-role">Airfield Operations Supervisor</td>
   <td><span class="stag maximo">IBM Maximo</span></td>
   <td style="font-size:10px;color:#6b7280">Inspection schedule</td>
-  <td style="font-size:10px">Inspection checklist</td>
+  <td style="font-size:10px">Inspection plan document</td>
   <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 5 min</td>
   <td style="text-align:center"><span class="flag flag-n">N</span></td>
   <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Delays in initiating inspections due to system downtime.</td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Delays in initiating the inspection due to system downtime.</td>
 </tr><tr>
   <td class="td-step">1.2</td>
-  <td class="td-name">Brief Team</td>
-  <td class="td-role">Airfield Operations Supervisor</td>
-  <td><span class="stag dcs">Amadeus Altéa DCS</span></td>
-  <td style="font-size:10px;color:#6b7280">Inspection checklist</td>
-  <td style="font-size:10px">Team briefing notes</td>
-  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 10 min</td>
-  <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Inconsistent communication leading to missed inspection points.</td>
-</tr><tr class="phase-break">
-  <td class="td-step"><div style="font-size:9px;font-weight:700;color:#ff6600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px">Phase 2</div>2.1</td>
-  <td class="td-name">Conduct Visual Inspection</td>
-  <td class="td-role">Runway Inspector</td>
-  <td><span class="stag bhs">Vanderlande BHS</span></td>
-  <td style="font-size:10px;color:#6b7280">Inspection checklist</td>
-  <td style="font-size:10px">Visual inspection report</td>
-  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 30 min</td>
-  <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Poor visibility affecting inspection accuracy.</td>
-</tr><tr>
-  <td class="td-step">2.2</td>
-  <td class="td-name">Conduct Instrumental Inspection</td>
-  <td class="td-role">Runway Inspector</td>
-  <td><span class="stag custom">Xsight FOD detection</span></td>
-  <td style="font-size:10px;color:#6b7280">Visual inspection report</td>
-  <td style="font-size:10px">Instrumental inspection report</td>
-  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 45 min</td>
-  <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>False positives or negatives from instrumentation.</td>
-</tr><tr>
-  <td class="td-step">2.3</td>
-  <td class="td-name">Review Inspection Data</td>
-  <td class="td-role">Airfield Operations Supervisor</td>
-  <td><span class="stag maximo">IBM Maximo</span></td>
-  <td style="font-size:10px;color:#6b7280">Instrumental inspection report</td>
-  <td style="font-size:10px">Inspection data review notes</td>
-  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 15 min</td>
-  <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Overlooking critical issues due to data overload.</td>
-</tr><tr>
-  <td class="td-step">2.4</td>
-  <td class="td-name">Identify Deficiencies</td>
-  <td class="td-role">Airfield Operations Supervisor</td>
-  <td><span class="stag dcs">Amadeus Altéa DCS</span></td>
-  <td style="font-size:10px;color:#6b7280">Inspection data review notes</td>
-  <td style="font-size:10px">Deficiency report</td>
-  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 20 min</td>
-  <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Misclassification of deficiencies leading to delayed repairs.</td>
-</tr><tr class="phase-break">
-  <td class="td-step"><div style="font-size:9px;font-weight:700;color:#ff6600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px">Phase 3</div>3.1</td>
-  <td class="td-name">Report Deficiencies</td>
+  <td class="td-name">Assign Inspectors</td>
   <td class="td-role">Airfield Operations Supervisor</td>
   <td><span class="stag aodb">Amadeus AODB</span></td>
-  <td style="font-size:10px;color:#6b7280">Deficiency report</td>
-  <td style="font-size:10px">Deficiency log entry</td>
-  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 5 min</td>
-  <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Lack of timely reporting affecting maintenance scheduling.</td>
-</tr><tr>
-  <td class="td-step">3.2</td>
-  <td class="td-name">Notify Maintenance Team</td>
-  <td class="td-role">Airfield Operations Supervisor</td>
-  <td><span class="stag amadeus">Amadeus BRS</span></td>
-  <td style="font-size:10px;color:#6b7280">Deficiency log entry</td>
-  <td style="font-size:10px">Notification to maintenance team</td>
+  <td style="font-size:10px;color:#6b7280">Inspection plan document</td>
+  <td style="font-size:10px">Inspector assignment list</td>
   <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 10 min</td>
   <td style="text-align:center"><span class="flag flag-n">N</span></td>
   <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Inefficient communication between inspection and maintenance teams.</td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Inconsistent inspector assignments leading to uneven coverage.</td>
+</tr><tr class="phase-break">
+  <td class="td-step"><div style="font-size:9px;font-weight:700;color:#ff6600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px">Phase 2</div>2.1</td>
+  <td class="td-name">Conduct Runway Inspection</td>
+  <td class="td-role">Runway Inspector</td>
+  <td><span class="stag rms">Amadeus F-RMS</span></td>
+  <td style="font-size:10px;color:#6b7280">Inspector assignment list</td>
+  <td style="font-size:10px">Inspection data</td>
+  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 30 min per runway</td>
+  <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Inaccurate data due to human error.</td>
 </tr><tr>
-  <td class="td-step">3.3</td>
-  <td class="td-name">Close Inspection Report</td>
+  <td class="td-step">2.2</td>
+  <td class="td-name">Document Inspection Findings</td>
+  <td class="td-role">Runway Inspector</td>
+  <td><span class="stag dcs">Amadeus Altéa DCS</span></td>
+  <td style="font-size:10px;color:#6b7280">Inspection data</td>
+  <td style="font-size:10px">Inspection report</td>
+  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 15 min</td>
+  <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Missing critical details in the report.</td>
+</tr><tr>
+  <td class="td-step">2.3</td>
+  <td class="td-name">Review and Approve Report</td>
   <td class="td-role">Airfield Operations Supervisor</td>
-  <td><span class="stag maximo">IBM Maximo</span></td>
-  <td style="font-size:10px;color:#6b7280">Notification to maintenance team</td>
-  <td style="font-size:10px">Closed inspection report</td>
+  <td><span class="stag amadeus">Amadeus BRS</span></td>
+  <td style="font-size:10px;color:#6b7280">Inspection report</td>
+  <td style="font-size:10px">Approved inspection report</td>
+  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 10 min</td>
+  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
+  <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Delays in approving reports due to supervisor availability.</td>
+</tr><tr class="phase-break">
+  <td class="td-step"><div style="font-size:9px;font-weight:700;color:#ff6600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px">Phase 3</div>3.1</td>
+  <td class="td-name">Update Runway Status</td>
+  <td class="td-role">Airfield Operations Supervisor</td>
+  <td><span class="stag bhs">Vanderlande BHS</span></td>
+  <td style="font-size:10px;color:#6b7280">Approved inspection report</td>
+  <td style="font-size:10px">Updated runway status</td>
   <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 5 min</td>
   <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Incorrect updates leading to operational disruptions.</td>
+</tr><tr>
+  <td class="td-step">3.2</td>
+  <td class="td-name">Notify Stakeholders</td>
+  <td class="td-role">Airfield Operations Supervisor</td>
+  <td><span class="stag custom">SITA Smart Path</span></td>
+  <td style="font-size:10px;color:#6b7280">Updated runway status</td>
+  <td style="font-size:10px">Notification sent</td>
+  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 5 min</td>
   <td style="text-align:center"><span class="flag flag-n">N</span></td>
-  <td style='font-size:9px;color:#dc2626;font-style:italic'>Incomplete or inaccurate reporting affecting future inspections.</td>
+  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Stakeholders not receiving timely notifications.</td>
+</tr><tr>
+  <td class="td-step">3.3</td>
+  <td class="td-name">Log and Archive Report</td>
+  <td class="td-role">Airfield Operations Supervisor</td>
+  <td><span class="stag maximo">IBM Maximo</span></td>
+  <td style="font-size:10px;color:#6b7280">Approved inspection report</td>
+  <td style="font-size:10px">Archived report</td>
+  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 5 min</td>
+  <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Loss of historical data due to system failures.</td>
+</tr><tr>
+  <td class="td-step">3.4</td>
+  <td class="td-name">Close Inspection Process</td>
+  <td class="td-role">Airfield Operations Supervisor</td>
+  <td><span class="stag maximo">IBM Maximo</span></td>
+  <td style="font-size:10px;color:#6b7280">Archived report</td>
+  <td style="font-size:10px">Process closure</td>
+  <td style="font-family:var(--mono);font-size:9px;color:#374151">&lt; 5 min</td>
+  <td style="text-align:center"><span class="flag flag-n">N</span></td>
+  <td style="text-align:center"><span class="flag flag-y">Y</span></td>
+  <td style='font-size:9px;color:#dc2626;font-style:italic'>Incomplete process closures leading to audit issues.</td>
 </tr></tbody></table></div></div>
   </div>
 
@@ -485,20 +477,20 @@
         <div class="krow"><span class="kname">L2 Process Group</span><span class="kval">Runway &amp; Airfield Management</span></div>
         <div class="krow"><span class="kname">L3 Process Name</span><span class="kval">Runway Inspection &amp; Condition Reporting</span></div>
         <div class="krow"><span class="kname">L4 Steps</span><span class="kval">9 across 3 phases</span></div>
-        <div class="krow"><span class="kname">Decision Gates</span><span class="kval">0</span></div>
-        <div class="krow"><span class="kname">Trigger</span><span class="kval" style="text-align:left;font-family:var(--font);font-size:10px">Scheduled daily or after significant weather events, runway inspection is initiated by the Airfield Operations Supervisor.</span></div>
+        <div class="krow"><span class="kname">Decision Gates</span><span class="kval">1</span></div>
+        <div class="krow"><span class="kname">Trigger</span><span class="kval" style="text-align:left;font-family:var(--font);font-size:10px">Scheduled daily or after significant weather events</span></div>
         <div class="krow"><span class="kname">Primary Input</span><span class="kval">Inspection schedule</span></div>
-        <div class="krow"><span class="kname">Primary Output</span><span class="kval">Closed inspection report</span></div>
+        <div class="krow"><span class="kname">Primary Output</span><span class="kval">Process closure</span></div>
       </div>
       <div class="meta-section"><h3>Swim Lanes (Roles)</h3><div class="swim"><div class="dot" style="background:#3b82f6"></div>Airfield Operations Supervisor</div><div class="swim"><div class="dot" style="background:#8b5cf6"></div>Runway Inspector</div></div>
-      <div class="meta-section"><h3>Systems &amp; Tools</h3><span class="stag maximo">IBM Maximo</span><span class="stag dcs">Amadeus Altéa DCS</span><span class="stag bhs">Vanderlande BHS</span><span class="stag custom">Xsight FOD detection</span><span class="stag aodb">Amadeus AODB</span><span class="stag amadeus">Amadeus BRS</span></div>
+      <div class="meta-section"><h3>Systems &amp; Tools</h3><span class="stag maximo">IBM Maximo</span><span class="stag aodb">Amadeus AODB</span><span class="stag rms">Amadeus F-RMS</span><span class="stag dcs">Amadeus Altéa DCS</span><span class="stag amadeus">Amadeus BRS</span><span class="stag bhs">Vanderlande BHS</span><span class="stag custom">SITA Smart Path</span></div>
     </div>
     <div>
-      <div class="meta-section"><h3>Key Performance Indicators</h3><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 5 min for initiating inspections</span></div><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 10 min for team briefing</span></div><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 30 min for visual inspection</span></div><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 45 min for instrumental inspection</span></div></div>
-      <div class="meta-section"><h3>DFW-Specific Risks &amp; Pain Points</h3><div class="risk-card"><strong>Risk:</strong> Delays in initiating inspections due to system downtime.</div><div class="risk-card"><strong>Risk:</strong> Poor visibility affecting inspection accuracy.</div><div class="risk-card"><strong>Risk:</strong> False positives or negatives from instrumentation.</div><div class="risk-card"><strong>Risk:</strong> Misclassification of deficiencies leading to delayed repairs.</div><div class="risk-card"><strong>Risk:</strong> Inefficient communication between inspection and maintenance teams.</div></div>
+      <div class="meta-section"><h3>Key Performance Indicators</h3><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 5 min for initiating the inspection plan</span></div><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 30 min per runway for conducting inspections</span></div><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 15 min for documenting inspection findings</span></div><div class="krow"><span class="kname">•</span><span class="kval" style="text-align:left;font-family:var(--font)">&lt; 10 min for reviewing and approving reports</span></div></div>
+      <div class="meta-section"><h3>DFW-Specific Risks &amp; Pain Points</h3><div class="risk-card"><strong>Risk:</strong> System downtime affecting data collection and reporting</div><div class="risk-card"><strong>Risk:</strong> Inconsistent inspector assignments leading to uneven coverage</div><div class="risk-card"><strong>Risk:</strong> Incorrect updates to runway status causing operational disruptions</div><div class="risk-card"><strong>Risk:</strong> Stakeholders not receiving timely notifications</div><div class="risk-card"><strong>Risk:</strong> Loss of historical data due to system failures</div></div>
       <div class="meta-section"><h3>Process Description</h3>
-        <p style="font-size:12px;color:#374151;line-height:1.7">The Runway Inspection &amp; Condition Reporting process at DFW International Airport involves regular inspections of runways to ensure they are safe for aircraft operations. This process is crucial for maintaining high standards of airfield safety and operational efficiency.</p>
-        <p style="font-size:11px;color:#6b7280;margin-top:8px"><strong>Outcome:</strong> Successful completion produces a detailed report on the condition of the runways, which is used to inform maintenance decisions and ensure compliance with regulatory requirements.</p>
+        <p style="font-size:12px;color:#374151;line-height:1.7">The Runway Inspection &amp; Condition Reporting process at DFW International Airport ensures that runways are safe and operational by conducting regular inspections and reporting any issues to relevant stakeholders.</p>
+        <p style="font-size:11px;color:#6b7280;margin-top:8px"><strong>Outcome:</strong> A comprehensive report detailing the condition of all runways, highlighting any issues that require attention and actions taken.</p>
       </div>
     </div>
   </div></div></div>
@@ -507,22 +499,5 @@
 </main>
 
 <script src="../../../assets/js/wiki.js"></script>
-<script>
-  mermaid.initialize({startOnLoad:true,theme:'default',flowchart:{curve:'basis',padding:20},securityLevel:'loose'});
-
-  // Mermaid lightbox
-  function openLightbox(wrap) {
-    const svg = wrap.querySelector('svg');
-    if (!svg) { setTimeout(()=>openLightbox(wrap), 500); return; }
-    const lb = buildLightbox();
-    const svgWrap = document.getElementById('lb-svg-wrap');
-    svgWrap.innerHTML = '';
-    const clone = svg.cloneNode(true);
-    clone.style.maxWidth = '1400px';
-    clone.style.width = '100%';
-    svgWrap.appendChild(clone);
-    lb.classList.add('lb-open');
-  }
-</script>
 </body>
 </html>
