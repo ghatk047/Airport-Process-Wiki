@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EA-02 · Airport Data Flow Architecture · Airport Process Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/wiki.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="../../" class="topbar-logo">Airport <span>Process Wiki</span></a>
+  <span class="topbar-badge">v1.0</span>
+  <div class="topbar-right">
+    <div class="topbar-search-wrap">
+      <input type="text" id="searchBox" class="search-box" placeholder="Search processes… (/)" autocomplete="off">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <a href="../../">Home</a>
+    <a href="../../ea-diagrams/">EA Diagrams</a>
+    <a href="https://github.com/ghatk047/Airport-Process-Wiki" class="gh-btn" target="_blank">⭐ GitHub</a>
+  </div>
+</header>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-domain open" data-label="EA Diagrams"><span class="domain-label">🗺️ EA Diagrams</span><span class="chevron">▶</span></div>
+    <div class="sidebar-l2 open">
+      <a class="sidebar-l2-link" href="../../ea-diagrams/">All EA Diagrams</a>
+      <div class="sidebar-l3">
+        <a class="sidebar-l3-link" href="../../ea-diagrams/ea-01/"><span class="pid">EA-01</span>Airport System Landscape</a>
+        <a class="sidebar-l3-link active" href="../../ea-diagrams/ea-02/"><span class="pid">EA-02</span>Airport Data Flow Architecture</a>
+        <a class="sidebar-l3-link" href="../../ea-diagrams/ea-03/"><span class="pid">EA-03</span>Aircraft Turnaround System Integration</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<button id="sidebarToggle" title="Toggle sidebar">◀</button>
+<main class="main">
+  <div class="breadcrumb">
+    <a href="../../">Home</a><span class="sep">›</span>
+    <a href="../../ea-diagrams/">EA Diagrams</a><span class="sep">›</span>
+    <span class="current">EA-02 · Airport Data Flow Architecture</span>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1>Airport Data Flow Architecture</h1>
+      <p>Real-time data flows between systems — message types, integration patterns, and data ownership · Updated 2026-03-23 16:34</p>
+    </div>
+    <div class="page-header-meta">
+      <span class="pid-badge">EA-02</span>
+      <span class="status-badge complete">✅ Published</span>
+      <span style="font-size:9px;color:rgba(255,255,255,.5);margin-top:4px">Ref: DFW International</span>
+    </div>
+  </div>
+
+  <div class="card" id="diagram">
+    <div class="card-header"><span class="icon">🗺️</span><h2>Enterprise Architecture Diagram</h2></div>
+    <div class="card-body">
+      <div class="diagram-wrap" id="diag-ea-02">
+        <img src="../../assets/img/ea-02.png"
+             alt="EA-02 EA diagram"
+             style="max-width:100%;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.08);cursor:zoom-in">
+      </div>
+      <p class="mermaid-hint">Click diagram to open fullscreen &nbsp;|&nbsp; Scroll to zoom &nbsp;|&nbsp; Drag to pan</p>
+    </div>
+  </div>
+
+  <div class="card" id="description">
+    <div class="card-header"><span class="icon">📋</span><h2>Architecture Notes</h2></div>
+    <div class="card-body">
+      <p style="font-size:13px;color:#374151;line-height:1.8;max-width:800px">This diagram shows the directional data flows between DFW&#x27;s core systems, grouped by integration pattern. Three primary buses carry airport data: the AODB flight bus (schedules and movements), the A-CDM turnaround bus (milestones and task triggers), and the security/incident bus (alerts and clearances). Edge labels show the message or data type exchanged at each integration point.</p>
+    </div>
+  </div>
+
+  <div class="pn-nav">
+    <a class="pn-btn" href="../../ea-diagrams/"><span class="arrow">←</span><span>All EA Diagrams</span></a>
+    <span></span>
+  </div>
+</main>
+<script src="../../assets/js/wiki.js"></script>
+</body>
+</html>
