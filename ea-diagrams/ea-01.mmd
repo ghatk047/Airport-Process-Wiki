@@ -1,0 +1,120 @@
+%%{init: {'theme':'base','themeVariables':{'fontSize':'13px','fontFamily':'Inter, Arial, sans-serif'}}}%%
+flowchart TB
+
+  subgraph EXT["🌐 External & Government"]
+    direction LR
+    FAA["FAA / ATC\nATIS · SWIM · NOTAMs"]
+    CBP["CBP / TSA\nBiometric Exit · API/PNR"]
+    ACARS["ACARS\nAircraft Datalink"]
+    IATA["IATA / ACL\nSSIM · Slot SCR"]
+    AIRLINE["Airline DCS\nAmadeus Altéa · SITA"]
+  end
+
+  subgraph CORE["🧠 Core Operations Hub"]
+    direction LR
+    AODB["Amadeus AODB\nFlight DB · A-CDM · Sequencing"]
+    RMS["Amadeus F-RMS\nGate · Stand · Belt · Counter"]
+    ACDM["A-CDM Portal\nTurnaround · CDM Milestones"]
+    FIDS["Amadeus FIDS\nDisplays · GIDS · BIDS"]
+  end
+
+  subgraph PAX["👤 Passenger Processing"]
+    direction LR
+    CUTE["Amadeus ACUS\nCUTE · CUSS · Common Use"]
+    BRS["Amadeus BRS\nBaggage Reconciliation"]
+    BIOM["SITA Smart Path\nBiometrics · Face Match"]
+    WORLDTRACER["WorldTracer\nMishandled Baggage"]
+  end
+
+  subgraph RAMP["🔧 Ground & Ramp"]
+    direction LR
+    BHS["Vanderlande BHS\nSorting · Screening · Conveyors"]
+    GSE["GSE Mgmt\nEquipment Tracking · Dispatch"]
+    FUEL["Fuelling System\nInto-Plane · ACARS Link"]
+    ULD["ULD Control\nUnit Load Device Tracking"]
+  end
+
+  subgraph SEC["🛡️ Security & Access"]
+    direction LR
+    LEIDOS["Leidos ProVision\nAIT · ETD · Lane Mgmt"]
+    GENETEC["Genetec Security Center\nCCTV · Access Control · ALPR"]
+    PSIM["Motorola AOC\nPSIM · Incident Management"]
+    XSIGHT["Xsight FOD\nRunway FOD Detection"]
+  end
+
+  subgraph ASSET["🏢 Asset & Facilities"]
+    direction LR
+    MAXIMO["IBM Maximo\nAsset · Work Orders · PPM"]
+    BAS["BAS / BMS\nBuilding Automation · HVAC · Energy"]
+    NOISE["Noise & Track\nAnova · WebTrak"]
+    PARKING["Parking Mgmt\nLPR · Revenue · Guidance"]
+  end
+
+  subgraph ENT["💼 Enterprise"]
+    direction LR
+    ERP["Oracle PeopleSoft\nFinance · HR · Procurement"]
+    BI["Airport BI Platform\nDashboards · KPIs · Analytics"]
+    CONCESSION["Concession POS\nRetail · F&B · Revenue"]
+  end
+
+  FAA      -->|"NOTAMs · ATIS"| AODB
+  ACARS    -->|"movement messages"| AODB
+  IATA     -->|"SSIM schedules · slots"| AODB
+  AIRLINE  -->|"ETD · ETA · updates"| AODB
+  CBP      -->|"API/PNR results"| BIOM
+
+  AODB -->|"flight schedule"| RMS
+  AODB -->|"flight status"| FIDS
+  AODB -->|"CDM milestones"| ACDM
+  AODB -->|"gate assignments"| CUTE
+  AODB -->|"bag routing"| BRS
+  AODB -->|"schedule for planning"| MAXIMO
+  AODB -->|"ops data"| BI
+  ACDM -->|"sequence updates"| AODB
+  RMS  -->|"gate · belt assign"| FIDS
+  RMS  -->|"stand allocation"| ACDM
+  RMS  -->|"counter assignment"| CUTE
+
+  CUTE -->|"bag tag data"| BRS
+  CUTE -->|"passenger data"| BIOM
+  BRS  -->|"reconciliation"| BHS
+  BRS  -->|"mishandled alerts"| WORLDTRACER
+  BIOM -->|"clearance status"| CBP
+
+  BHS  -->|"bag status"| BRS
+  ACDM -->|"task triggers"| GSE
+  ACDM -->|"fuel requests"| FUEL
+  FUEL -->|"uplift confirmed"| ACDM
+  ACDM -->|"ULD assignments"| ULD
+
+  LEIDOS  -->|"threat alerts"| PSIM
+  GENETEC -->|"CCTV events · access"| PSIM
+  PSIM    -->|"incidents"| AODB
+  XSIGHT  -->|"FOD alerts"| PSIM
+
+  MAXIMO -->|"work orders"| ERP
+  BAS    -->|"energy data"| BI
+  MAXIMO -->|"maintenance KPIs"| BI
+  NOISE  -->|"track data"| BI
+  ERP    -->|"financials"| BI
+  CONCESSION -->|"revenue"| ERP
+
+  classDef ext  fill:#f0f9ff,stroke:#0369a1,color:#0c4a6e
+  classDef core fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+  classDef pax  fill:#f0fdf4,stroke:#16a34a,color:#14532d
+  classDef ramp fill:#fdf4ff,stroke:#9333ea,color:#581c87
+  classDef sec  fill:#fff1f2,stroke:#e11d48,color:#881337
+  classDef asset fill:#fffbeb,stroke:#d97706,color:#78350f
+  classDef ent  fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95
+  classDef hub  fill:#003366,color:#ffffff,stroke:#003366
+  classDef key  fill:#ff6600,color:#ffffff,stroke:#ff6600
+
+  class FAA,CBP,ACARS,IATA,AIRLINE ext
+  class FIDS,RMS core
+  class CUTE,BRS,BIOM,WORLDTRACER pax
+  class BHS,GSE,FUEL,ULD ramp
+  class LEIDOS,GENETEC,XSIGHT sec
+  class MAXIMO,BAS,NOISE,PARKING asset
+  class ERP,CONCESSION ent
+  class AODB hub
+  class ACDM,PSIM,BI key
