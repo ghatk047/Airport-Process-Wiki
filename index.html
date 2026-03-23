@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Airport Process Wiki — SAP Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/wiki.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="./" class="topbar-logo">Airport <span>Process Wiki</span></a>
+  <span class="topbar-badge">v1.0</span>
+  <div class="topbar-right">
+    <input type="text" id="searchBox" class="search-box" placeholder="Search processes… (/)" autocomplete="off">
+    <a href="./">Home</a>
+    <a href="https://github.com/ghatk047/Airport-Process-Wiki" class="gh-btn" target="_blank">⭐ GitHub</a>
+  </div>
+</header>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-domain"><span>Airport Operations</span><span class="chevron">▶</span></div>
+    <div class="sidebar-l2">
+      <a class="sidebar-l2-link" href="./airport-operations/runway-airfield/">Runway &amp; Airfield Management</a>
+      <a class="sidebar-l2-link" href="./airport-operations/gate-apron/">Gate &amp; Apron Management</a>
+      <a class="sidebar-l2-link" href="./airport-operations/terminal-operations/">Terminal Operations &amp; Control</a>
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-domain"><span>Passenger Services</span><span class="chevron">▶</span></div>
+    <div class="sidebar-l2">
+      <a class="sidebar-l2-link" href="./passenger-services/checkin-departure/">Check-In &amp; Departure Processing</a>
+      <a class="sidebar-l2-link" href="./passenger-services/baggage-handling/">Baggage Handling &amp; Tracing</a>
+      <a class="sidebar-l2-link" href="./passenger-services/special-assistance/">Special Assistance &amp; PRM Services</a>
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-domain"><span>Security &amp; Compliance</span><span class="chevron">▶</span></div>
+    <div class="sidebar-l2">
+      <a class="sidebar-l2-link" href="./security-compliance/passenger-screening/">Passenger &amp; Carry-On Screening</a>
+      <a class="sidebar-l2-link" href="./security-compliance/border-control/">Border Control &amp; Immigration</a>
+      <a class="sidebar-l2-link" href="./security-compliance/access-control/">Access Control &amp; Perimeter Security</a>
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-domain"><span>Ground Handling</span><span class="chevron">▶</span></div>
+    <div class="sidebar-l2">
+      <a class="sidebar-l2-link" href="./ground-handling/ramp-aircraft/">Ramp &amp; Aircraft Services</a>
+      <a class="sidebar-l2-link" href="./ground-handling/cargo-mail/">Cargo &amp; Mail Operations</a>
+      <a class="sidebar-l2-link" href="./ground-handling/vendor-management/">Vendor &amp; Contractor Management</a>
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-domain"><span>Airport Management</span><span class="chevron">▶</span></div>
+    <div class="sidebar-l2">
+      <a class="sidebar-l2-link" href="./airport-management/financial-management/">Financial Management</a>
+      <a class="sidebar-l2-link" href="./airport-management/safety-emergency/">Safety &amp; Emergency Management</a>
+      <a class="sidebar-l2-link" href="./airport-management/stakeholder-regulatory/">Stakeholder &amp; Regulatory Relations</a>
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-domain"><span>Technology &amp; Systems</span><span class="chevron">▶</span></div>
+    <div class="sidebar-l2">
+      <a class="sidebar-l2-link" href="./technology-systems/airport-ops-systems/">Airport Operations Systems</a>
+      <a class="sidebar-l2-link" href="./technology-systems/cybersecurity/">Cybersecurity &amp; Infrastructure</a>
+    </div>
+  </div>
+</nav>
+<button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">◀</button>
+<main class="main">
+  <div class="hero">
+    <div class="hero-eyebrow">Process Catalog</div>
+    <h1>Airport Process Wiki</h1>
+    <p>End-to-end L1 → L2 → L3 → L4 process documentation for airport operations verticals. Each subprocess includes Mermaid process flow diagrams, L4 step tables, swim lane documentation, system landscape (DFW reference), KPIs, and airport-specific risk analysis.</p>
+    <div class="hero-stats">
+      <span style="background:rgba(255,255,255,.15);color:#fff;padding:4px 14px;border-radius:4px;font-size:11px;font-weight:600">⏳ 0 subprocesses complete</span>
+      <span style="background:rgba(255,255,255,.12);color:#fff;padding:4px 14px;border-radius:4px;font-size:11px">📋 170 total processes</span>
+      <span style="background:rgba(255,255,255,.12);color:#fff;padding:4px 14px;border-radius:4px;font-size:11px">📊 Mermaid diagrams + swimlanes</span>
+      <span style="background:rgba(255,255,255,.10);color:rgba(255,255,255,.7);padding:4px 14px;border-radius:4px;font-size:10px">Reference: DFW International Airport</span>
+    </div>
+  </div>
+  <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#6b7280;margin-bottom:12px">L1 Domains</div>
+  <div class="domain-grid">
+    <div class="domain-card">
+      <div class="domain-card-hdr"><h3>✈️ Airport Operations</h3><p>Airport · 3 process groups</p></div>
+      <div class="domain-card-body"><div class="domain-card-stat">0 of 30 subprocesses complete</div><a class="domain-card-link" href="airport-operations/">Explore domain →</a></div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-card-hdr"><h3>👤 Passenger Services</h3><p>Airport · 3 process groups</p></div>
+      <div class="domain-card-body"><div class="domain-card-stat">0 of 30 subprocesses complete</div><a class="domain-card-link" href="passenger-services/">Explore domain →</a></div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-card-hdr"><h3>🛡️ Security &amp; Compliance</h3><p>Airport · 3 process groups</p></div>
+      <div class="domain-card-body"><div class="domain-card-stat">0 of 30 subprocesses complete</div><a class="domain-card-link" href="security-compliance/">Explore domain →</a></div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-card-hdr"><h3>🔧 Ground Handling</h3><p>Airport · 3 process groups</p></div>
+      <div class="domain-card-body"><div class="domain-card-stat">0 of 30 subprocesses complete</div><a class="domain-card-link" href="ground-handling/">Explore domain →</a></div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-card-hdr"><h3>🏢 Airport Management</h3><p>Airport · 3 process groups</p></div>
+      <div class="domain-card-body"><div class="domain-card-stat">0 of 30 subprocesses complete</div><a class="domain-card-link" href="airport-management/">Explore domain →</a></div>
+    </div>
+    <div class="domain-card">
+      <div class="domain-card-hdr"><h3>💻 Technology &amp; Systems</h3><p>Airport · 2 process groups</p></div>
+      <div class="domain-card-body"><div class="domain-card-stat">0 of 20 subprocesses complete</div><a class="domain-card-link" href="technology-systems/">Explore domain →</a></div>
+    </div>
+  </div>
+</main>
+<script src="./assets/js/wiki.js"></script>
+</body>
+</html>
