@@ -1,0 +1,85 @@
+%%{init: {'theme':'base','themeVariables':{'fontSize':'13px','fontFamily':'Inter, Arial, sans-serif'}}}%%
+flowchart TB
+
+  ACARS3(["ACARS\nInbound EOBT/ALDT"]) -->|"movement msg"| AODB3
+  ATC(["ATC Tower\nLanding clearance"]) -->|"actual landing time"| AODB3
+
+  subgraph AODB_LAYER["Flight Operations Core"]
+    AODB3["Amadeus AODB\nMovement · Schedule · EOBT calc"]
+    RMS3["Amadeus F-RMS\nStand · Gate · GSE pre-assign"]
+    AODB3 -->|"stand / gate"| RMS3
+  end
+
+  subgraph ACDM_LAYER["A-CDM Turnaround Orchestration"]
+    ACDM3["Amadeus A-CDM Portal\nMilestone Sequencing · TOBT · TSAT"]
+    RMS3 -->|"resource plan"| ACDM3
+    AODB3 -->|"ALDT · EIBT"| ACDM3
+  end
+
+  subgraph GROUND_SERVICES["Ground Service Execution"]
+    direction LR
+    MARSHAL["Marshalling\nApron Controller"]
+    FUEL3["Fuelling\nInto-Plane System"]
+    CLEAN["Cabin Cleaning\nCleaning Mgmt App"]
+    CATER["Catering\nLSG / Gate Gourmet App"]
+    DEICE["De-icing\nAnti-ice Request System"]
+    PWS["Potable Water\n& Waste Service"]
+  end
+
+  subgraph BAGGAGE_TURN["Baggage Turnaround"]
+    direction LR
+    OFFLOAD["Offload Scan\nHandheld + BRS"]
+    BHS3["Vanderlande BHS\nInbound sort · Outbound build"]
+    ONLOAD["Onload Confirm\nULD load + weight"]
+    OFFLOAD --> BHS3 --> ONLOAD
+  end
+
+  subgraph PAX_TURN["Passenger Turnaround"]
+    direction LR
+    DEBOARD["Deboarding\nFIDS · Jetway ctrl"]
+    CLEAN2["Cabin Ready\nCleaning sign-off"]
+    BOARD["Boarding\nDCS · Biometric gate"]
+    DEBOARD --> CLEAN2 --> BOARD
+  end
+
+  subgraph AOC_WATCH["Airport Operations Centre"]
+    AOC3["Motorola AOC\nExceptions · Delays · Escalation"]
+    FIDS3["FIDS\nPassenger Displays · Gate info"]
+  end
+
+  ACDM3 -->|"marshal trigger"| MARSHAL
+  ACDM3 -->|"fuel release"| FUEL3
+  ACDM3 -->|"clean trigger"| CLEAN
+  ACDM3 -->|"catering order"| CATER
+  ACDM3 -->|"de-ice request"| DEICE
+  ACDM3 -->|"PWS dispatch"| PWS
+  ACDM3 -->|"bag release"| OFFLOAD
+  ACDM3 -->|"gate open"| DEBOARD
+  ACDM3 -->|"flight status"| FIDS3
+
+  MARSHAL -->|"on-blocks confirmed"| ACDM3
+  FUEL3   -->|"uplift complete"| ACDM3
+  CLEAN   -->|"cabin ready"| ACDM3
+  CATER   -->|"catering complete"| ACDM3
+  ONLOAD  -->|"bags loaded · LDM"| ACDM3
+  BOARD   -->|"final pax count"| ACDM3
+  ACDM3  -->|"TOBT / pushback req"| ATC
+
+  ACDM3 -->|"delay alert"| AOC3
+  AOC3  -->|"incident update"| AODB3
+
+  classDef ext3 fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+  classDef hub3 fill:#003366,color:#fff,stroke:#003366
+  classDef cdm  fill:#ff6600,color:#fff,stroke:#ff6600
+  classDef gs   fill:#f0fdf4,stroke:#16a34a,color:#14532d
+  classDef bag3 fill:#fdf4ff,stroke:#9333ea,color:#581c87
+  classDef pax3 fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+  classDef aoc  fill:#fff1f2,stroke:#e11d48,color:#881337
+
+  class ACARS3,ATC ext3
+  class AODB3,RMS3 hub3
+  class ACDM3 cdm
+  class MARSHAL,FUEL3,CLEAN,CATER,DEICE,PWS gs
+  class OFFLOAD,BHS3,ONLOAD bag3
+  class DEBOARD,CLEAN2,BOARD pax3
+  class AOC3,FIDS3 aoc
