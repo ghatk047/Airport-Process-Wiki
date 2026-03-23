@@ -254,8 +254,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ── 11. BPMN LIGHTBOX WITH ZOOM + PAN ── */
-  function buildLightbox() {
+  /* ── 11. BPMN LIGHTBOX WITH SVG PAN+ZOOM ── */
+  window.buildLightbox = function() {
     if (document.getElementById('bpmn-lightbox')) return document.getElementById('bpmn-lightbox');
     const ov = document.createElement('div');
     ov.id = 'bpmn-lightbox';
@@ -269,41 +269,37 @@ document.addEventListener('DOMContentLoaded', () => {
           <button id="lb-close">&#10005;</button>
         </div>
       </div>
-      <div id="lb-canvas"><img id="lb-img" src="" alt="BPMN" draggable="false"></div>
+      <div id="lb-canvas"><div id="lb-svg-wrap"></div></div>
       <div id="lb-hint">Drag to pan &nbsp;|&nbsp; Scroll to zoom &nbsp;|&nbsp; Esc to close</div>`;
     document.body.appendChild(ov);
+
     const canvas = document.getElementById('lb-canvas');
-    const img    = document.getElementById('lb-img');
+    const svgWrap = document.getElementById('lb-svg-wrap');
     let scale = 1, ox = 0, oy = 0, draggingLB = false, lx = 0, ly = 0;
-    const applyT    = () => { img.style.transform = `translate(${ox}px,${oy}px) scale(${scale})`; };
+
+    const applyT = () => { svgWrap.style.transform = `translate(${ox}px,${oy}px) scale(${scale})`; svgWrap.style.transformOrigin = 'center center'; };
     const resetView = () => { scale=1; ox=0; oy=0; applyT(); };
-    const closeLB   = () => { ov.classList.remove('lb-open'); resetView(); };
-    document.getElementById('lb-zoom-in').onclick  = () => { scale = Math.min(scale*1.3, 8); applyT(); };
-    document.getElementById('lb-zoom-out').onclick = () => { scale = Math.max(scale/1.3, 0.15); applyT(); };
+    const closeLB = () => { ov.classList.remove('lb-open'); resetView(); };
+
+    document.getElementById('lb-zoom-in').onclick  = () => { scale = Math.min(scale*1.3,8); applyT(); };
+    document.getElementById('lb-zoom-out').onclick = () => { scale = Math.max(scale/1.3,0.15); applyT(); };
     document.getElementById('lb-reset').onclick    = resetView;
     document.getElementById('lb-close').onclick    = closeLB;
-    canvas.addEventListener('wheel', e => { e.preventDefault(); scale = e.deltaY < 0 ? Math.min(scale*1.1,8) : Math.max(scale/1.1,0.15); applyT(); }, {passive:false});
-    canvas.addEventListener('mousedown', e => { draggingLB=true; lx=e.clientX; ly=e.clientY; img.style.cursor='grabbing'; });
-    document.addEventListener('mousemove', e => { if (!draggingLB) return; ox+=e.clientX-lx; oy+=e.clientY-ly; lx=e.clientX; ly=e.clientY; applyT(); });
-    document.addEventListener('mouseup', () => { draggingLB=false; img.style.cursor='grab'; });
-    /* Touch support for mobile pan + pinch-zoom */
-    let pt=0,lastDist=0;
-    canvas.addEventListener('touchstart', e => { e.preventDefault(); if(e.touches.length===1){draggingLB=true;lx=e.touches[0].clientX;ly=e.touches[0].clientY;}else if(e.touches.length===2){lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);} },{passive:false});
-    canvas.addEventListener('touchmove', e => { e.preventDefault(); if(e.touches.length===1&&draggingLB){ox+=e.touches[0].clientX-lx;oy+=e.touches[0].clientY-ly;lx=e.touches[0].clientX;ly=e.touches[0].clientY;applyT();}else if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);scale=Math.min(Math.max(scale*(d/lastDist),0.15),8);lastDist=d;applyT();} },{passive:false});
-    canvas.addEventListener('touchend', () => { draggingLB=false; });
-    document.addEventListener('keydown', e => { if (e.key==='Escape') closeLB(); });
-    ov.addEventListener('click', e => { if (e.target===ov) closeLB(); });
-    return ov;
-  }
 
-  document.querySelectorAll('.diagram-wrap img').forEach(img => {
-    img.style.cursor = 'zoom-in';
-    img.addEventListener('click', () => {
-      const lb = buildLightbox();
-      document.getElementById('lb-img').src = img.src;
-      lb.classList.add('lb-open');
-    });
-  });
+    canvas.addEventListener('wheel', e => { e.preventDefault(); scale = e.deltaY<0 ? Math.min(scale*1.1,8) : Math.max(scale/1.1,0.15); applyT(); }, {passive:false});
+    canvas.addEventListener('mousedown', e => { draggingLB=true; lx=e.clientX; ly=e.clientY; canvas.style.cursor='grabbing'; e.preventDefault(); });
+    document.addEventListener('mousemove', e => { if(!draggingLB)return; ox+=e.clientX-lx; oy+=e.clientY-ly; lx=e.clientX; ly=e.clientY; applyT(); });
+    document.addEventListener('mouseup',   () => { draggingLB=false; canvas.style.cursor='grab'; });
+
+    let lastDist=0;
+    canvas.addEventListener('touchstart', e=>{e.preventDefault();if(e.touches.length===1){draggingLB=true;lx=e.touches[0].clientX;ly=e.touches[0].clientY;}else if(e.touches.length===2){lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}},{passive:false});
+    canvas.addEventListener('touchmove',  e=>{e.preventDefault();if(e.touches.length===1&&draggingLB){ox+=e.touches[0].clientX-lx;oy+=e.touches[0].clientY-ly;lx=e.touches[0].clientX;ly=e.touches[0].clientY;applyT();}else if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);scale=Math.min(Math.max(scale*(d/lastDist),0.15),8);lastDist=d;applyT();}},{passive:false});
+    canvas.addEventListener('touchend',   ()=>{draggingLB=false;});
+
+    document.addEventListener('keydown', e => { if(e.key==='Escape') closeLB(); });
+    ov.addEventListener('click', e => { if(e.target===ov||e.target===canvas) closeLB(); });
+    return ov;
+  };
 
   /* ── 12. SEARCH ── */
   const searchBox = document.getElementById('searchBox');
