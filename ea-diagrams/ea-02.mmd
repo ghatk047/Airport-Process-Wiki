@@ -1,0 +1,107 @@
+%%{init: {'theme':'base','themeVariables':{'fontSize':'12px','fontFamily':'Inter, Arial, sans-serif'}}}%%
+flowchart LR
+
+  subgraph SCHEDULE["📅 Schedule & Movement Data"]
+    direction TB
+    SSIM["IATA SSIM Feed\nSeasonal schedules"]
+    SWIM["FAA SWIM\nReal-time slot data"]
+    ATIS["FAA ATIS\nWeather · NOTAMs"]
+    ACARS2["ACARS Network\nAircraft positions"]
+  end
+
+  subgraph HUB["🔵 AODB — Single Source of Truth"]
+    direction TB
+    AODB2["Amadeus AODB\nFlight Database · Movement Log · Resource DB"]
+  end
+
+  subgraph RESOURCE["🟠 Resource Management Layer"]
+    direction TB
+    RMS2["F-RMS\nGate · Stand · Counter · Belt"]
+    ACDM2["A-CDM Portal\nTurnaround Milestones"]
+    FIDS2["FIDS / GIDS / BIDS\nPassenger Displays"]
+  end
+
+  subgraph PASSENGER["🟢 Passenger Flow Layer"]
+    direction TB
+    DCS["Departure Control\nAmadeus Altéa DCS"]
+    KIOSK["CUTE / CUSS\nSelf-Service Kiosks"]
+    BAGS["BRS\nBag Reconciliation"]
+    GATE["Biometric Gate\nSITA Smart Path"]
+  end
+
+  subgraph BAGGAGE["🟣 Baggage Physical Layer"]
+    direction TB
+    BHS2["Vanderlande BHS\nPhysical Sortation"]
+    XRAY["In-line Screening\nCTX · X-ray machines"]
+    CAROUSEL["Claim Carousel\nBelt Assignment · FIDS"]
+  end
+
+  subgraph SECURITY["🔴 Security & Compliance Layer"]
+    direction TB
+    AIT["Leidos AIT\nBody Scanning"]
+    ACCESS["Genetec\nAccess Control · CCTV"]
+    AOC["Motorola AOC\nAirport Operations Centre"]
+    CBP2["CBP / TSA\nBiometric Exit · Watchlist"]
+  end
+
+  subgraph ENTERPRISE["⚫ Enterprise & Reporting Layer"]
+    direction TB
+    ERP2["Oracle PeopleSoft\nFinance · Billing"]
+    MAXIMO2["IBM Maximo\nAsset Management"]
+    BI2["Airport BI\nKPI Dashboards"]
+  end
+
+  SSIM   -->|"seasonal schedule"| AODB2
+  SWIM   -->|"slot confirmations"| AODB2
+  ATIS   -->|"weather · NOTAMs"| AODB2
+  ACARS2 -->|"MVT messages"| AODB2
+
+  AODB2 -->|"flight plan data"| RMS2
+  AODB2 -->|"movement events"| ACDM2
+  AODB2 -->|"departure boards"| FIDS2
+  AODB2 -->|"passenger manifest"| DCS
+  AODB2 -->|"bag routing rules"| BAGS
+
+  RMS2  -->|"gate assignments"| FIDS2
+  RMS2  -->|"stand allocation"| ACDM2
+  RMS2  -->|"counter opens"| KIOSK
+  ACDM2 -->|"CDM updates"| AODB2
+  ACDM2 -->|"task triggers"| BHS2
+
+  DCS   -->|"check-in data"| KIOSK
+  DCS   -->|"bag tags · BSM"| BAGS
+  KIOSK -->|"biometric enrol"| GATE
+  BAGS  -->|"BSM messages"| BHS2
+  BAGS  -->|"trace requests"| CAROUSEL
+  GATE  -->|"clearance"| CBP2
+
+  BHS2     -->|"sort result"| BAGS
+  XRAY     -->|"threat flag"| AOC
+  CAROUSEL -->|"belt display"| FIDS2
+
+  AIT    -->|"alarm"| AOC
+  ACCESS -->|"access events"| AOC
+  CBP2   -->|"watchlist hit"| AOC
+  AOC    -->|"incident record"| AODB2
+
+  MAXIMO2 -->|"asset costs"| ERP2
+  AODB2   -->|"ops metrics"| BI2
+  ERP2    -->|"revenue data"| BI2
+  RMS2    -->|"utilisation KPIs"| BI2
+  ACDM2   -->|"OTP data"| BI2
+
+  classDef sched fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+  classDef hub   fill:#003366,color:#fff,stroke:#003366
+  classDef res   fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+  classDef pax2  fill:#f0fdf4,stroke:#16a34a,color:#14532d
+  classDef bag   fill:#fdf4ff,stroke:#9333ea,color:#581c87
+  classDef sec2  fill:#fff1f2,stroke:#e11d48,color:#881337
+  classDef ent2  fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95
+
+  class SSIM,SWIM,ATIS,ACARS2 sched
+  class AODB2 hub
+  class RMS2,ACDM2,FIDS2 res
+  class DCS,KIOSK,BAGS,GATE pax2
+  class BHS2,XRAY,CAROUSEL bag
+  class AIT,ACCESS,AOC,CBP2 sec2
+  class ERP2,MAXIMO2,BI2 ent2
