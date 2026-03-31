@@ -339,33 +339,4 @@ document.addEventListener('DOMContentLoaded', () => {
       else dot.title = 'Queued';
     }
   });
-
-
-  /* ── SIDEBAR LINK PATH FIX ── 
-     Links are built with relative ../../../ paths which break on the home page.
-     This normalises every sidebar link to use the correct absolute path. */
-  (function fixSidebarLinks() {
-    // Determine the repo root by finding the longest common prefix
-    // e.g. https://ghatk047.github.io/Airport-Process-Wiki/ 
-    const origin = window.location.origin; // https://ghatk047.github.io
-    const pathParts = window.location.pathname.split('/').filter(Boolean);
-    // pathParts[0] is the repo name e.g. "Airport-Process-Wiki"
-    const repoBase = origin + '/' + (pathParts[0] || '') + '/';
-    
-    document.querySelectorAll('.sidebar-l3-link, .sidebar-l2-link, .sidebar-domain + .sidebar-l2 a').forEach(a => {
-      const href = a.getAttribute('href');
-      if (!href || href.startsWith('http') || href.startsWith('#')) return;
-      // Resolve the relative href against current location
-      const resolved = new URL(href, window.location.href).href;
-      // Check if it points outside the repo base (the bug condition)
-      if (!resolved.startsWith(repoBase)) {
-        // Extract the path segments after any leading ../
-        // Find the first real path segment (not ..)
-        const segments = href.replace(/^(../)+/, '').replace(/^\//, '');
-        const fixed = repoBase + segments;
-        a.setAttribute('href', fixed);
-      }
-    });
-  })();
-  
 });
